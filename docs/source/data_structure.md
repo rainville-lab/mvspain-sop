@@ -3,18 +3,133 @@
 repère pour savoir où sont les données
 
 
-## Raw
+## Phenotypes
 
 
-TODO : make a tree of the data
-data --/| 
+## Raw data
+
+Raw data in BIDS format across all experimental sessions are organized in the same folder following the BIDS specification.
+
+    ├── .datalad
+    ├── code
+    ├── sourcedata
+    ├── phenotype    <- questionnaire data
+    │    ├── tool-demographics_phenotype.json
+    │    ├── tool-demographics_phenotype.tsv    <- Age, socioeconomical status
+    │    ├── tool-GRIS_phenotype.json
+    │    ├── tool-GRIS_phenotype.tsv            <- Sex and Gender
+    │    ├── tool-VSABTH_phenotype.json
+    │    ├── tool-VSABTH_phenotype.tsv          <- Attitude and beliefs toward hypnosis
+    │    ├── tool-PSIQ_phenotype.json
+    │    ├── tool-PSIQ_phenotype.tsv            <- Mental imagery
+    │    ├── tool-SOARS_phenotype.json
+    │    ├── tool-SOARS_phenotype.tsv           <- Agentivity (Polito)    
+    │    ├── tool-HGSHSA_phenotype.json
+    │    ├── tool-HGSHSA_phenotype.tsv          <- Hypnotic suggestibility
+    │    ├── tool-iMEL_phenotype.json
+    │    ├── tool-iMEL_phenotype.tsv            <- Linguistic ability
+    │    ├── tool-PCI_phenotype.json
+    │    └── tool-PCI_phenotype.tsv             <- Phenomenology
+    │
+    ├── sub-*         <- subject-level folder
+    │    ├── ses-fmri           <- fmri session
+    │    │      ├── anat        
+    │    │      │    ├── sub-*_ses-fmri_T1w.nii.gz
+    │    │      │    ├── sub-*_ses-fmri_from-T1w_to-MNI152NLin6Asym_xfm.mat
+    │    │      │    └── sub-*_ses-fmri_space-T1w_desc-deface_mask.nii.gz   
+    │    │      ├── func        
+    │    │      │    ├── sub-*_ses-fmri_task-pain_run-*_events.tsv
+    │    │      │    ├── sub-*_ses-fmri_task-pain_run-*_echo-1_bold.nii.gz
+    │    │      │    ├── sub-*_ses-fmri_task-pain_run-*_echo-1_sbref.nii.gz
+    │    │      │    ├── sub-*_ses-fmri_task-pain_run-*_echo-2_bold.nii.gz
+    │    │      │    ├── sub-*_ses-fmri_task-pain_run-*_echo-2_sbref.nii.gz
+    │    │      │    ├── sub-*_ses-fmri_task-pain_run-*_echo-3_bold.nii.gz
+    │    │      │    ├── sub-*_ses-fmri_task-pain_run-*_echo-3_sbref.nii.gz
+    │    │      │    └── sub-*_ses-fmri_task-pain_run-*_physio.tsv.gz  
+    │    │      └── sub-*_ses-fmri_scans.tsv
+    │    └── ses-eeg           <- eeg session
+    │           ├── eeg   
+    │           │    ├── sub-*_ses-eeg_task-pain_run-*_events.tsv
+    │           │    ├── sub-*_ses-eeg_task-pain_run-*_eeg.edf
+    │           │    ├── sub-*_ses-eeg_task-pain_run-*_channels.tsv
+    │           │    ├── sub-*_ses-eeg_task-pain_run-*_electrodes.tsv
+    │           │    ├── sub-*_ses-eeg_task-pain_run-*_coordsystem.json
+    │           │    └── sub-*_ses-eeg_task-pain_run-*_physio.tsv.gz
+    │           └── sub-*_ses-eeg_scans.tsv         
+    │
+    ├── README
+    ├── dataset_description.json
+    ├── participants.tsv
+    ├── scans.json
+    ├── task-pain_bold.json
+    ├── task-pain_stim.json
+    └── task-pain_stim.tsv.gz
+ 
+> :bulb: Note
+> Organization of phenotype data is following [BEP-036](https://bids.neuroimaging.io/extensions/beps/bep_036.html)
 
 
+
+**Example** of the content of a metadata file associated with a phenotypic file (e.g, `tool-GRIS_phenotype.json`):
+```
+{
+    "IndexColumns": [
+        "participant_id",
+        "session_id",
+        ""
+    ],
+    "participant_id": {
+        "Description": "Participant identifier"
+    },
+    "session_id": {
+        "Description": "Session identifier",
+        "Levels": {
+            "ses-pheno": "Phenotype-only session",
+            "ses-fMRI": "MRI-only session",
+            "ses-EEG": "EEG-only session"
+        }
+    },
+    "acq_time": {
+        "Description": "When the data acquisition started"
+    },
+    "SG01": {
+        "Description": "Laquelle des options suivantes décrit le mieux votre identité de genre actuellement?"
+        "Levels": {
+            "A": "Homme (Male)",
+            "B": "Femme (Female)",
+            "C": "Identité autochtone ou culturellement spécifique (p. ex. bispirituel·le ou personne-aux-deux-esprits) (Indigenous or other cultural gender identity (e.g., two-spirit) )"
+            "D": "Je préfère utiliser un autre terme (p. ex., genre fluide, non-binaire) Veuillez préciser (I prefer to use another term (e.g., genderfluid, nonbinary)) Please specify"
+        }            <- To confirm how to deal with more open questions
+    },
+    ...
+    "SG11": {
+        "Description": "À quel point pensez-vous apparaître aux yeux des autres comme féminin·e?",
+        "Levels": {
+            "1": "Pas du tout (Not at all)",
+            "2": "Très peu (Very little)",
+            "3": "Moyennement (Fairly)",
+            "4": "Beaucoup (Very much)",
+            "5": "Extrêmement (Extremely)",
+        }
+    }
+}
+```
 
 ## Derivatives
 
+### Phenotype
 
----
+#beh
+
+    ├── phenotype    <- questionnaire data
+    │    ├── tool-FFMQ_desc-XXX_phenotype.json
+    │    ├── tool-FFMQ_desc-XXX_phenotype.tsv
+    │    ├── tool-SHSS_phenotype.json 
+    │    └── tool-SHSS_phenotype.tsv 
+    ├── code 
+    ├── scripts*
+
+
 ### fmriprep 
 #irmf
 

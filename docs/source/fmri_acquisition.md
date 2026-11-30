@@ -61,16 +61,22 @@ Make sure to have ready:
 
 - [ ] On the HTL100C module, make sure that the cables for Psychopy, the TTL, and the digitimer are connected to channel 4, 5 and 8 respectively. Also make sure that if there are any other amplifier connected that are not in used (e.g., ECG100C), make sure that they are not set on those channels.
 
-| HTL100C | Psychopy  | TTL | Digitimer |
-| :- | - | - | - |
-| Channel | 4 | 5 | 8 |
+
+| Module| EDA100C | ECG  | PPG100C | EDA/respi | EMG | EMG100C
+| :- | - | - | - | - | - | - |
+|Channel | 16 | 4 | X | 2 | X | 9 |
+
+
 
 - [ ] Make sure the right channel is specified on each amplifier as per the channel below.
 
-|  | EDA100C | PPG100C | EMG100C |  
-| :- | - | - | - |
-| Channel | 16 | 2 | 9 |
 
+Make sure that the ABCDE BCN output from the control room are properly connected
+
+| HTL100C | Psychopy-Audio  | PsychoPy - Shock | TTL | Digitimer |
+| :- | - | - | - | - |
+| Channel | 4 | 7 | 5 | 8 | 
+| output | A | B | Trigger | C | 
 
 ==To do: Verify the ACQ template and that the channels correspond==
 
@@ -96,7 +102,13 @@ Make sure to have ready:
 
 #### Psychopy computer
 
+- [ ] Plug computer
 - [ ] code setup
+    `cd /home/dsutterlin/projects/phd/task_stimuli`
+    `source venv/bin/activate`
+
+    ==insert command to launch the session experiment script==
+
 
 - Open the reference list (annexe?) for the scripts to run
 - [ ] Connect the Sound system Aux port to the psychopy PC
@@ -152,8 +164,30 @@ To deliver the auditory stimuli, an MRI-compatible earphone system is used ([Sen
 - [ ] Complete safety screening
 - [ ] Give MRI-compatible short and slippers, key for locker
 
+**Pain-related factors information**
+>[!note] :speech_balloon:  Instructions 
+Comme plusieurs facteurs peuvent influencer la perception de la douleur, nous aurions besoin de vous poser quelques questions. 
+
+==TDB : format papier ou électronique (e.g. limesurvey)==
+- Avez vous bien dormi la nuit passée, était-ce dans vos horaires habituels?
+- (Femme) Phase du cycle horonal, si connu. 
+- Changement inhabituel, stress aigu?
+- Évènement saillant/émotionnel ?
+- Prise de médication antidouleur?
+- Consommation de drogues?
+- Prise de caféine (habituelle/quotidienne)
+
+#### Bathroom break 
+- [ ] Offer the participant to use the bathroom
+
+>[!note] :speech_balloon:  Instructions
+> Do you need to use the bathroom before we continue ? 
+> I recommend that you do, because in the MRI, we are going to place a sand bag on your lower belly, to prevent the legs from moving too much, and this can pressure your bladder if it contains too much liquid. 
 
 #### Physio/Biopac
+
+>[!note] :speech_balloon:  Instructions
+Nous allons maintenant vous installer des capteurs et des électrodes afin de mesurer votre fréquence cardiaque, et la conductance de la peau.
 
 - [ ] If the participant has nail polish on their right index, ask if they are confortable to remove it.
 - [ ] Ask the participant to wash their hands with WATER ONLY
@@ -170,14 +204,20 @@ To deliver the auditory stimuli, an MRI-compatible earphone system is used ([Sen
 - [ ] Press play/start on the recording
 - [ ] Make sure the filename is saved and corresponds to the correct date-time
 
+==List procedure for date-time saving (or automatically configured in the template)==
+
 
 #### Psychopy PC 
 
 
 
 #### Sensimetric
-- [ ] Plug the cable of the sound system in the psychopy computer. Press the button on the left to turn it on. Make sure the volume is not too loud to beginning with (button on the right).
+- [ ] Plug the cable (AUX) of the sound system in the psychopy computer. 
+- [ ] Press the button on the left to turn it on. Make sure the volume is not too loud to begin with (nob on the right).
 - [ ] Turn on the intercom system using the switch on the left of the device.
+
+== See sensimetric photo with annotations== 
+
 
 **First volume test (after prep in MRI room is done)**
 - [ ] On the Siemens intercom, press the Listen buttom.
@@ -194,13 +234,11 @@ To deliver the auditory stimuli, an MRI-compatible earphone system is used ([Sen
 
 ## During the setup - In the MRI room
 
-#### Sensimetric
+>[!note] :speech_balloon:  Instructions 
+Nous allons vous installer sur le dos et installer quelques équipements sur votre jambe droite et vos mains.
+>
+>Dès que ce sera fait, nous allons faire une phase de calibration de l'intensité des stimulations électriques. Je vais vous rappeler les instructions lorsque nous serons prêts. Pour l'instant, installer vous confortablement, et laissez-nous savoir si on peut augmenter votre confort.
 
-- [ ] Once the participant is in a supine position but before connecting the EDA leads to the electrodes and placing the PPG transducer, bring the sensimetric to the participant, making sure that the Y part is place just under the participant's chin. Instruct to participant on how to place the earplugs.
-> Instructions :speech_balloon: 
-Now I'm going to ask you to put the earplugs in your ear. You will have to first squeeze the foam tips. Holding the colored plastic heads, insert the earplugs in your ear, and wait for 10 to 15 seconds until to foam expend again. Please to do not pull on the cable, and do not twist the plastic heads.
-[Give the participant the earplugs and wait until they have inserted them.]
-Does it feel confortable?
 
 #### Physio/Biopac
 - [ ] Place the cable under a sandbag placed on the moving part of the MRI table.
@@ -232,16 +270,58 @@ Does it feel confortable?
 
 ==add EMG== 
 
+
+- [ ] Place the EMG electrode on the right legs, and.
+- [ ] Make sure that the middle electrode is connected to the ground on the front, below the knee
+- [ ] Wrap the elctrode with tape
+- [ ] Place the EMG cables under the sans bag.
+
+- [ ] Ask the participant to push their heel into the table and observe the EMG response on the RMSE channel
+
+#### Comfort material
+- [ ] (offer) Place a blancket on the participant's legs saying 
+>[!note] :speech_balloon:  Instructions 
+>«it tends to be cold here after a while, we are going to put a blancket on your legs, let me know if it's too hot»
+
+- [ ] Place a sandbag on the hips to stabilize the lower body
+
+>[!note] :speech_balloon:  Instructions 
+> We are going to place a sand bag on your lower belly to stabilize your hips during the experiment. As you may know, in order for your brain images to look good, we want to prevent any movement of the body.
+
+
+
 #### Digitimer electrodes 
 - [ ] connect Digitimer electrodes
+    - The red towards the heart, and the black towards the foot.
 
+#### Pain calibration 
 
+>[!note] :speech_balloon:  Instructions 
+Comme vous avez déjà fait lors de la dernière séance, nous allons commencer par vous donner quelques stimulations, en faisant varier progressivement l'intensité. Pour l'instant, porter attention sur les sensations et dites-nous seulement si l'intensité atteint un niveau trop important. Le but n'est pas de se rendre à votre tolérance maximale. 
+>
+> [Nom] va rester avec vous pendant cette phase, et vous pourrez communiquer avec nous à travers le micro. De l'autre côté, vous pourrez nous entendre via ces écouteurs.  
+
+#### After calibration
+
+#### Sensimetric
+
+- [ ] Once the participant is in a supine position but before connecting the EDA leads to the electrodes and placing the PPG transducer, bring the sensimetric to the participant, making sure that the Y part is place just under the participant's chin. Instruct to participant on how to place the earplugs.
+
+> Instructions :speech_balloon: 
+Now I'm going to ask you to put the earplugs in your ear. You will have to first squeeze the foam tips. Holding the colored plastic heads, insert the earplugs in your ear, and wait for 10 to 15 seconds until to foam expend again. Please to do not pull on the cable, and do not twist the plastic heads.
+[Give the participant the earplugs and wait until they have inserted them.]
+Does it feel confortable?
+
+- [ ] Place the 64 channels head coil.
+- [ ] Place cushions on the 
 ## Begining the experiment - In the control room
-Once participant is set up in the MRI room 
+Once calibration is done and participant is set up in the MRI room. 
 
 **Task instructions**
 > Instructions :speech_balloon: 
 > TBD
+
+
 
 #### Psychopy
 ```
@@ -271,7 +351,7 @@ In case of... wait until the run is done to do adjustment
 
 #### Psychopy computer
 
-- [ ] Make sure the log is running properly (onset of evetns, and shocks)
+- [ ] Make sure the log is running properly (onset of events, and shocks)
 
 > [!Warning] Important
 Press ==TDB== keybord key to tell the program to be in a ready state.

@@ -168,9 +168,10 @@ To deliver the auditory stimuli, an MRI-compatible earphone system is used ([Sen
 >[!note] :speech_balloon:  Instructions 
 Comme plusieurs facteurs peuvent influencer la perception de la douleur, nous aurions besoin de vous poser quelques questions. 
 
-==TDB : format papier ou électronique (e.g. limesurvey)==
+==TDB : format électronique (e.g. limesurvey)==
 - Avez vous bien dormi la nuit passée, était-ce dans vos horaires habituels?
-- (Femme) Phase du cycle horonal, si connu. 
+- Phase du cycle horonal, si connu. 
+- ==Confirmer si nécessaire ==
 - Changement inhabituel, stress aigu?
 - Évènement saillant/émotionnel ?
 - Prise de médication antidouleur?
@@ -189,20 +190,35 @@ Comme plusieurs facteurs peuvent influencer la perception de la douleur, nous au
 >[!note] :speech_balloon:  Instructions
 Nous allons maintenant vous installer des capteurs et des électrodes afin de mesurer votre fréquence cardiaque, et la conductance de la peau.
 
+**EDA**
 - [ ] If the participant has nail polish on their right index, ask if they are confortable to remove it.
 - [ ] Ask the participant to wash their hands with WATER ONLY
 - [ ] Add some isotonic gel on the EL509 electrodes and place them on the palm on the right hand as shown in the figure below. Make sure to put some pressure on all sides of the electrodes to make sure the adhesive part properly makes contact with the skin.
 
 ![[images/physio_montage.png]]
 
+**EMG and Stimulation electrode**
+- [ ] Shaving
+- [ ] Alcool wipe if excess hair needs to be cleaned
+- [ ] NuPrep
+- [ ] Electrodes
+
+
+**Impededance**
+- [ ] Impedence test (Ground to each) --> Should be below 010 for the EMG
+    - Should be less than 50 for the stimulation electrodes
+
+
 
 ## During the setup - In the control room
 
 
-#### Acqkowledge computer
+#### Acqknowledge computer
 
-- [ ] Press play/start on the recording
-- [ ] Make sure the filename is saved and corresponds to the correct date-time
+>[!Caution] When the Biopac prep is done in the MRI room 
+> - [ ] Press play/start on the recording on the Acq. rec.
+>- [ ] Make sure the filename is saved and corresponds to the correct subject-date-time
+
 
 ==List procedure for date-time saving (or automatically configured in the template)==
 
@@ -216,7 +232,7 @@ Nous allons maintenant vous installer des capteurs et des électrodes afin de me
 - [ ] Press the button on the left to turn it on. Make sure the volume is not too loud to begin with (nob on the right).
 - [ ] Turn on the intercom system using the switch on the left of the device.
 
-== See sensimetric photo with annotations== 
+==See sensimetric photo with annotations== 
 
 
 **First volume test (after prep in MRI room is done)**
@@ -231,6 +247,22 @@ Nous allons maintenant vous installer des capteurs et des électrodes afin de me
 [Make the adjustments if needed]
 > Perfect!
 - ==To DO : implement in psychoPY and coordinate with André to know what is the dummy scan length==
+
+#### Pain calibration 
+>[!Important] Coordonate with MRI operator he/she can stay in the MRI room with the participant
+
+>[!note] :speech_balloon:  Instructions 
+Comme vous avez déjà fait lors de la dernière séance, nous allons commencer par vous donner quelques stimulations, en faisant varier progressivement l'intensité. Pour l'instant, porter attention sur les sensations et dites-nous seulement si l'intensité atteint un niveau trop important. Le but n'est pas de se rendre à votre tolérance maximale. 
+>
+> [Nom] va rester avec vous pendant cette phase, et vous pourrez communiquer avec nous à travers le micro. De l'autre côté, vous pourrez nous entendre via ces écouteurs.  
+
+==list exact procedure== 
+Step calibration (always 1mA increase/decrease)
+1. Increase the intensity giving shocks until EMG activity is observed in the 80-150ms window on the oscilloscope
+2. Decrease by 1 mA and give a stimulation, repeating
+
+    - Repeat until the EMG response is gone
+
 
 ## During the setup - In the MRI room
 
@@ -268,8 +300,6 @@ Nous allons vous installer sur le dos et installer quelques équipements sur vot
 > 1. If the participant has some nail polish, and was not confortable removing it, or has artificial nails, just write it down in the scanning notes, and continue with the rest of the setup.
 > 2. Make sure the sensor is placed at the right position on the finger.
 
-==add EMG== 
-
 
 - [ ] Place the EMG electrode on the right legs, and.
 - [ ] Make sure that the middle electrode is connected to the ground on the front, below the knee
@@ -277,7 +307,8 @@ Nous allons vous installer sur le dos et installer quelques équipements sur vot
 - [ ] Place the EMG cables under the sans bag.
 
 - [ ] Ask the participant to push their heel into the table and observe the EMG response on the RMSE channel
-
+> Troubleshooting :warning:
+> 
 #### Comfort material
 - [ ] (offer) Place a blancket on the participant's legs saying 
 >[!note] :speech_balloon:  Instructions 
@@ -294,14 +325,6 @@ Nous allons vous installer sur le dos et installer quelques équipements sur vot
 - [ ] connect Digitimer electrodes
     - The red towards the heart, and the black towards the foot.
 
-#### Pain calibration 
-
->[!note] :speech_balloon:  Instructions 
-Comme vous avez déjà fait lors de la dernière séance, nous allons commencer par vous donner quelques stimulations, en faisant varier progressivement l'intensité. Pour l'instant, porter attention sur les sensations et dites-nous seulement si l'intensité atteint un niveau trop important. Le but n'est pas de se rendre à votre tolérance maximale. 
->
-> [Nom] va rester avec vous pendant cette phase, et vous pourrez communiquer avec nous à travers le micro. De l'autre côté, vous pourrez nous entendre via ces écouteurs.  
-
-#### After calibration
 
 #### Sensimetric
 
@@ -312,8 +335,9 @@ Now I'm going to ask you to put the earplugs in your ear. You will have to first
 [Give the participant the earplugs and wait until they have inserted them.]
 Does it feel confortable?
 
+- [ ] Place cushions on the head
 - [ ] Place the 64 channels head coil.
-- [ ] Place cushions on the 
+
 ## Begining the experiment - In the control room
 Once calibration is done and participant is set up in the MRI room. 
 
@@ -345,9 +369,13 @@ Each run, make sure that we see :
 
 #### Acqkowledge (oscilloscope) monitoring 
 
-What to look at...
+What to look at : 
 
-In case of... wait until the run is done to do adjustment 
+Latence + amplitude du RIII
+RIII vs startle
+
+
+==In case of... wait until the run is done to do adjustment==
 
 #### Psychopy computer
 

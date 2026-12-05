@@ -14,7 +14,7 @@ Go to the testing room and setup the room properly
 
 Stimulation equipment:
 - [ ] Digitimer, SPP-400, Biopac, testing computer
-- [ ] Printed FIC for the behavioral and MRI-EEG sessions
+- [x] Printed FIC for the behavioral and MRI-EEG sessions
 - [ ] Look up the participant ID and write it to the FICs
 - [ ] 
 
@@ -38,7 +38,7 @@ Welcome to the lab
 
 Introduce the study 
 
-> Instructions :speech_balloon: 
+>[!note] :speech_balloon:  Instructions 
 This is a study about hypnosis. We are interested in understanding how you respond to it. Since hypnosis has been proven to be efficient for pain reduction, we use it in the context of experimental pain. You will be introduced to hypnosis in a prerecorded session, and in 2 subsequent visit, you will undergo hypnosis and pain experiment, in two different brain recording settings. 
 
 
@@ -52,7 +52,7 @@ Go over the MRI counter-indications with the participant
 - Mention explicitly that MRI requires to be in a tunnel...
 - We can organize a mock scan in case the person feels stressed about it
 
-### Pain calibration procedure (30-45 min.)
+### Familiarization with pain stimulation
 
 > Instructions :speech_balloon: 
 Instruction to the pain scale, walk-trhough, etc.

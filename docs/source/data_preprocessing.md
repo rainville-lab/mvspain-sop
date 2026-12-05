@@ -2,6 +2,12 @@
 
 All derivatives of data
 
+
+## Behavioral data
+
+Behavioral data comes from
+
+
 ## fmriprep
 Input : raw data
 
